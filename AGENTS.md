@@ -5,7 +5,9 @@
 - Regenerate with `bash src/libs/Inception/generate.sh`. Never hand-edit `Generated/`.
 - The local AutoSDK CLI is pinned in `.config/dotnet-tools.json`.
 - `openapi.upstream.json` preserves the raw upstream contract; `scripts/prepare-spec.py`
-  promotes inline decision unions to named references without changing the wire format.
+  promotes inline decision unions to named references without changing the wire format and
+  adds the documented `extract` question. It fails when upstream publishes `extract`: then
+  delete the local schemas.
   Stop and review if its checked assumptions change.
 - Handwritten adapters belong outside `Generated/`. Native streaming exposes diffusion
   replacement frames; the MEAI adapter rejects diffusion mode because its updates append.

@@ -215,10 +215,18 @@ namespace Inception
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Inception.DecisionError504))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Inception.DecisionError422), TypeInfoPropertyName = "DecisionError4222")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Inception.DecisionUpstreamValidationError))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Inception.ExtractQuestion))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Inception.DecisionQuestionDiscriminator))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Inception.DecisionQuestionDiscriminatorType), TypeInfoPropertyName = "DecisionQuestionDiscriminatorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Inception.ExtractAnswer))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Inception.DecisionAnswerDiscriminator))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Inception.DecisionAnswerDiscriminatorType), TypeInfoPropertyName = "DecisionAnswerDiscriminatorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.Dictionary<string, string>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Inception.ExtractSpan))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Inception.ExtractToken))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.IList<global::Inception.ExtractSpan>>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Inception.ExtractSpan>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Inception.ExtractToken>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Inception.Message>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<string>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Inception.ChatCompletionTool>))]
@@ -240,6 +248,9 @@ namespace Inception
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Inception.ToolCallDelta>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Inception.TextChunkChoice>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Inception.ToolCall>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.List<global::Inception.ExtractSpan>>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Inception.ExtractSpan>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Inception.ExtractToken>))]
     public sealed partial class SourceGenerationContext : global::System.Text.Json.Serialization.JsonSerializerContext
     {
     }

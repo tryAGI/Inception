@@ -124,6 +124,43 @@ namespace Inception
         public global::Inception.ScoreQuestion PickScore() => Score is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'Score' but the value was {ToString()}.");
+
+        /// <summary>
+        /// Marks exact spans of the source text. Instructions or criteria are required.
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::Inception.ExtractQuestion? Extract { get; init; }
+#else
+        public global::Inception.ExtractQuestion? Extract { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(Extract))]
+#endif
+        public bool IsExtract => Extract != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickExtract(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::Inception.ExtractQuestion? value)
+        {
+            value = Extract;
+            return IsExtract;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::Inception.ExtractQuestion PickExtract() => Extract is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'Extract' but the value was {ToString()}.");
         /// <summary>
         ///
         /// </summary>
@@ -196,11 +233,35 @@ namespace Inception
         /// <summary>
         ///
         /// </summary>
+        public static implicit operator DecisionQuestion(global::Inception.ExtractQuestion value) => new DecisionQuestion((global::Inception.ExtractQuestion?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::Inception.ExtractQuestion?(DecisionQuestion @this) => @this.Extract;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public DecisionQuestion(global::Inception.ExtractQuestion? value)
+        {
+            Extract = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static DecisionQuestion FromExtract(global::Inception.ExtractQuestion? value) => new DecisionQuestion(value);
+
+        /// <summary>
+        ///
+        /// </summary>
         public DecisionQuestion(
             global::Inception.DecisionQuestionDiscriminatorType? type,
             global::Inception.NoulQuestion? noul,
             global::Inception.ChoiceQuestion? choice,
-            global::Inception.ScoreQuestion? score
+            global::Inception.ScoreQuestion? score,
+            global::Inception.ExtractQuestion? extract
             )
         {
             Type = type;
@@ -208,12 +269,14 @@ namespace Inception
             Noul = noul;
             Choice = choice;
             Score = score;
+            Extract = extract;
         }
 
         /// <summary>
         ///
         /// </summary>
         public object? Object =>
+            Extract as object ??
             Score as object ??
             Choice as object ??
             Noul as object
@@ -225,7 +288,8 @@ namespace Inception
         public override string? ToString() =>
             Noul?.ToString() ??
             Choice?.ToString() ??
-            Score?.ToString()
+            Score?.ToString() ??
+            Extract?.ToString()
             ;
 
         /// <summary>
@@ -233,7 +297,7 @@ namespace Inception
         /// </summary>
         public bool Validate()
         {
-            return IsNoul && !IsChoice && !IsScore || !IsNoul && IsChoice && !IsScore || !IsNoul && !IsChoice && IsScore;
+            return IsNoul && !IsChoice && !IsScore && !IsExtract || !IsNoul && IsChoice && !IsScore && !IsExtract || !IsNoul && !IsChoice && IsScore && !IsExtract || !IsNoul && !IsChoice && !IsScore && IsExtract;
         }
 
         /// <summary>
@@ -243,6 +307,7 @@ namespace Inception
             global::System.Func<global::Inception.NoulQuestion, TResult>? noul = null,
             global::System.Func<global::Inception.ChoiceQuestion, TResult>? choice = null,
             global::System.Func<global::Inception.ScoreQuestion, TResult>? score = null,
+            global::System.Func<global::Inception.ExtractQuestion, TResult>? extract = null,
             bool validate = true)
         {
             if (validate)
@@ -262,6 +327,10 @@ namespace Inception
             {
                 return score(__value2);
             }
+            else if (Extract is { } __value3 && extract != null)
+            {
+                return extract(__value3);
+            }
 
             return default(TResult);
         }
@@ -275,6 +344,8 @@ namespace Inception
             global::System.Action<global::Inception.ChoiceQuestion>? choice = null,
 
             global::System.Action<global::Inception.ScoreQuestion>? score = null,
+
+            global::System.Action<global::Inception.ExtractQuestion>? extract = null,
             bool validate = true)
         {
             if (validate)
@@ -293,6 +364,10 @@ namespace Inception
             else if (Score is { } __value2)
             {
                 score?.Invoke(__value2);
+            }
+            else if (Extract is { } __value3)
+            {
+                extract?.Invoke(__value3);
             }
         }
 
@@ -303,6 +378,7 @@ namespace Inception
             global::System.Action<global::Inception.NoulQuestion>? noul = null,
             global::System.Action<global::Inception.ChoiceQuestion>? choice = null,
             global::System.Action<global::Inception.ScoreQuestion>? score = null,
+            global::System.Action<global::Inception.ExtractQuestion>? extract = null,
             bool validate = true)
         {
             if (validate)
@@ -321,6 +397,10 @@ namespace Inception
             else if (Score is { } __value2)
             {
                 score?.Invoke(__value2);
+            }
+            else if (Extract is { } __value3)
+            {
+                extract?.Invoke(__value3);
             }
         }
 
@@ -337,6 +417,8 @@ namespace Inception
                 typeof(global::Inception.ChoiceQuestion),
                 Score,
                 typeof(global::Inception.ScoreQuestion),
+                Extract,
+                typeof(global::Inception.ExtractQuestion),
             };
             const int offset = unchecked((int)2166136261);
             const int prime = 16777619;
@@ -355,7 +437,8 @@ namespace Inception
             return
                 global::System.Collections.Generic.EqualityComparer<global::Inception.NoulQuestion?>.Default.Equals(Noul, other.Noul) &&
                 global::System.Collections.Generic.EqualityComparer<global::Inception.ChoiceQuestion?>.Default.Equals(Choice, other.Choice) &&
-                global::System.Collections.Generic.EqualityComparer<global::Inception.ScoreQuestion?>.Default.Equals(Score, other.Score)
+                global::System.Collections.Generic.EqualityComparer<global::Inception.ScoreQuestion?>.Default.Equals(Score, other.Score) &&
+                global::System.Collections.Generic.EqualityComparer<global::Inception.ExtractQuestion?>.Default.Equals(Extract, other.Extract)
                 ;
         }
 

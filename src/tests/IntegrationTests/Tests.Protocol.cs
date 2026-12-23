@@ -75,6 +75,38 @@ public partial class Tests
     }
 
     [TestMethod]
+    public async Task Decisions_ExtractSendsOptionsAndReadsSpans()
+    {
+        var handler = new Handler("""{"model":"mercury-decide","answers":{"customer":{"type":"extract","spans":{"name":[{"text":"Maria Lopez","start":12,"end":23,"confidence":0.9998}],"email":[]},"not_stated":{"name":0.0002,"email":0.9999},"tokens":[{"text":"Maria","start":12,"end":17,"tag":"B-name","p":0.99}]}},"usage":{"input_tokens":20,"output_tokens":0}}""");
+        using var client = FakeClient(handler);
+        var response = await client.Decisions.CreateDecisionAsync(new DecisionRequest
+        {
+            Model = "mercury-decide", State = "My name is Maria Lopez",
+            Questions = new()
+            {
+                ["customer"] = new ExtractQuestion
+                {
+                    Criteria = new() { ["name"] = "The customer's name", ["email"] = "The customer's email" },
+                    Threshold = 0.5, SnapToWords = false, Debug = true,
+                },
+            },
+        });
+        var customer = response.Answers["customer"].Extract!;
+        customer.Spans["name"].Should().ContainSingle().Subject.Text.Should().Be("Maria Lopez");
+        customer.Spans["name"][0].Start.Should().Be(12);
+        customer.Spans["email"].Should().BeEmpty();
+        customer.NotStated["email"].Should().Be(0.9999);
+        customer.Tokens.Should().ContainSingle().Subject.Tag.Should().Be("B-name");
+        using var body = JsonDocument.Parse(handler.Body!);
+        var question = body.RootElement.GetProperty("questions").GetProperty("customer");
+        question.GetProperty("type").GetString().Should().Be("extract");
+        question.GetProperty("criteria").GetProperty("name").GetString().Should().Be("The customer's name");
+        question.GetProperty("threshold").GetDouble().Should().Be(0.5);
+        question.GetProperty("snap_to_words").GetBoolean().Should().BeFalse();
+        question.GetProperty("debug").GetBoolean().Should().BeTrue();
+    }
+
+    [TestMethod]
     public async Task FimAndEdit_UseTheirOwnEndpointsAndResponseTypes()
     {
         var handler = new Handler("""{"id":"fim-test","object":"text_completion","created":1,"model":"mercury-edit-2","choices":[{"index":0,"text":"a + b","finish_reason":"stop"}],"usage":USAGE}""".Replace("USAGE", UsageJson, StringComparison.Ordinal));

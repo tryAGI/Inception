@@ -4270,6 +4270,9 @@
           },
           {
             "$ref": "#/components/schemas/ScoreQuestion"
+          },
+          {
+            "$ref": "#/components/schemas/ExtractQuestion"
           }
         ],
         "discriminator": {
@@ -4277,7 +4280,8 @@
           "mapping": {
             "choice": "#/components/schemas/ChoiceQuestion",
             "noul": "#/components/schemas/NoulQuestion",
-            "score": "#/components/schemas/ScoreQuestion"
+            "score": "#/components/schemas/ScoreQuestion",
+            "extract": "#/components/schemas/ExtractQuestion"
           }
         }
       },
@@ -4291,6 +4295,9 @@
           },
           {
             "$ref": "#/components/schemas/ScoreAnswer"
+          },
+          {
+            "$ref": "#/components/schemas/ExtractAnswer"
           }
         ],
         "discriminator": {
@@ -4298,7 +4305,148 @@
           "mapping": {
             "choice": "#/components/schemas/ChoiceAnswer",
             "noul": "#/components/schemas/NoulAnswer",
-            "score": "#/components/schemas/ScoreAnswer"
+            "score": "#/components/schemas/ScoreAnswer",
+            "extract": "#/components/schemas/ExtractAnswer"
+          }
+        }
+      },
+      "ExtractQuestion": {
+        "type": "object",
+        "title": "ExtractQuestion",
+        "required": [
+          "type"
+        ],
+        "description": "Marks exact spans of the source text. Instructions or criteria are required.",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "extract"
+          },
+          "instructions": {
+            "type": "string",
+            "description": "What to mark, or framing shared by every field in criteria."
+          },
+          "criteria": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "minProperties": 1,
+            "maxProperties": 26,
+            "description": "Field names mapped to descriptions. A token belongs to at most one field."
+          },
+          "source": {
+            "type": "string",
+            "description": "String field of an object state to read. Required when state is an object."
+          },
+          "threshold": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "Drops spans with a lower confidence. The API default is 0."
+          },
+          "snap_to_words": {
+            "type": "boolean",
+            "description": "Widens spans to whole words. The API default is true."
+          },
+          "debug": {
+            "type": "boolean",
+            "description": "Adds per-token tags and probabilities to the answer."
+          }
+        }
+      },
+      "ExtractSpan": {
+        "type": "object",
+        "title": "ExtractSpan",
+        "required": [
+          "text",
+          "start",
+          "end",
+          "confidence"
+        ],
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Character offset of the first character in the source."
+          },
+          "end": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Exclusive character offset of the end."
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "Confidence of the span's least certain token."
+          }
+        }
+      },
+      "ExtractToken": {
+        "type": "object",
+        "title": "ExtractToken",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "end": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "tag": {
+            "type": "string"
+          },
+          "p": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      },
+      "ExtractAnswer": {
+        "type": "object",
+        "title": "ExtractAnswer",
+        "required": [
+          "type",
+          "spans",
+          "not_stated"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "extract"
+          },
+          "spans": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/ExtractSpan"
+              }
+            }
+          },
+          "not_stated": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "description": "Probability, per field, that the text contains nothing for it."
+          },
+          "tokens": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExtractToken"
+            }
           }
         }
       }

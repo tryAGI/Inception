@@ -42,6 +42,13 @@ namespace Inception.JsonConverters
                                throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Inception.ScoreAnswer)}");
                 score = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
             }
+            global::Inception.ExtractAnswer? extract = default;
+            if (discriminator?.Type == global::Inception.DecisionAnswerDiscriminatorType.Extract)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Inception.ExtractAnswer), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Inception.ExtractAnswer> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Inception.ExtractAnswer)}");
+                extract = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
+            }
 
             var __value = new global::Inception.DecisionAnswer(
                 discriminator?.Type,
@@ -49,7 +56,9 @@ namespace Inception.JsonConverters
 
                 choice,
 
-                score
+                score,
+
+                extract
                 );
 
             return __value;
@@ -81,6 +90,12 @@ namespace Inception.JsonConverters
                 var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Inception.ScoreAnswer), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Inception.ScoreAnswer?> ??
                                throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Inception.ScoreAnswer).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickScore(), typeInfo);
+            }
+            else if (value.IsExtract)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Inception.ExtractAnswer), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Inception.ExtractAnswer?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Inception.ExtractAnswer).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickExtract(), typeInfo);
             }
         }
     }

@@ -478,19 +478,51 @@ namespace Inception
         /// <summary>
         ///
         /// </summary>
-        public global::Inception.DecisionQuestionDiscriminator? Type110 { get; set; }
+        public global::Inception.ExtractQuestion? Type110 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Inception.DecisionQuestionDiscriminatorType? Type111 { get; set; }
+        public global::Inception.DecisionQuestionDiscriminator? Type111 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Inception.DecisionAnswerDiscriminator? Type112 { get; set; }
+        public global::Inception.DecisionQuestionDiscriminatorType? Type112 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Inception.DecisionAnswerDiscriminatorType? Type113 { get; set; }
+        public global::Inception.ExtractAnswer? Type113 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::Inception.DecisionAnswerDiscriminator? Type114 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::Inception.DecisionAnswerDiscriminatorType? Type115 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::System.Collections.Generic.Dictionary<string, string>? Type116 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::Inception.ExtractSpan? Type117 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::Inception.ExtractToken? Type118 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.IList<global::Inception.ExtractSpan>>? Type119 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::System.Collections.Generic.IList<global::Inception.ExtractSpan>? Type120 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::System.Collections.Generic.IList<global::Inception.ExtractToken>? Type121 { get; set; }
 
         /// <summary>
         ///
@@ -572,5 +604,17 @@ namespace Inception
         ///
         /// </summary>
         public global::System.Collections.Generic.List<global::Inception.ToolCall>? ListType19 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.List<global::Inception.ExtractSpan>>? ListType20 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::System.Collections.Generic.List<global::Inception.ExtractSpan>? ListType21 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::System.Collections.Generic.List<global::Inception.ExtractToken>? ListType22 { get; set; }
     }
 }

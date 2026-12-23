@@ -72,7 +72,7 @@ Console.WriteLine(response.Choices[0].Message.Content?.Value1);
 | Client | Operations |
 | --- | --- |
 | `Chat` | Chat completion and SSE streaming, tool calling, structured output, typed reasoning/realtime controls, native diffusion frames |
-| `Decisions` | Named binary (`noul`), choice, and score questions with typed answer unions |
+| `Decisions` | Named binary (`noul`), choice, score, and `extract` (exact text spans) questions with typed answer unions |
 | `Fim` | Fill-in-the-middle code completion and SSE streaming |
 | `Edit` | Predictive code edits |
 | `Models` | General, chat, FIM, and edit model catalogs, including context, pricing, and capabilities |
@@ -106,7 +106,8 @@ always runs deterministic checks; it does not require a provider key.
 
 Regeneration uses pinned AutoSDK and preserves the original contract in
 `openapi.upstream.json`. The preparation step promotes the two inline Decisions
-unions to named references so the generator preserves typed dictionaries. No
+unions to named references so the generator preserves typed dictionaries, and adds
+the documented `extract` question that the published OpenAPI file omits. No
 wire fields or endpoints are removed. The generated API contract remains governed
 by Inception's terms; the SDK implementation is MIT licensed.
 
@@ -220,6 +221,34 @@ var response = await client.Decisions.CreateDecisionAsync(new DecisionRequest
         },
     },
 });
+```
+
+### Extract exact spans
+Copy exact values out of a text, with the probability that each one is not stated.
+
+```csharp
+using var client = new InceptionClient(apiKey);
+// Every field returns the exact words and their character offsets, so nothing is paraphrased.
+var response = await client.Decisions.CreateDecisionAsync(new DecisionRequest
+{
+    Model = "mercury-decide", State = "Hi, this is Maria Lopez. Order #A-1042 arrived broken, call me on 415-555-0199.",
+    Questions = new()
+    {
+        ["customer"] = new ExtractQuestion
+        {
+            Criteria = new()
+            {
+                ["name"] = "The customer's full name",
+                ["phone"] = "The customer's phone number",
+                ["email"] = "The customer's email address",
+            },
+        },
+    },
+});
+var customer = response.Answers["customer"].Extract!;
+Console.WriteLine(customer.Spans["name"].FirstOrDefault()?.Text);
+// `NotStated` separates "the text does not say" from "the model is unsure".
+Console.WriteLine($"No email: {customer.NotStated["email"]:P0}");
 ```
 
 ### Fim

@@ -15,6 +15,10 @@ namespace Inception
         /// <summary>
         ///
         /// </summary>
+        Extract,
+        /// <summary>
+        ///
+        /// </summary>
         Noul,
         /// <summary>
         ///
@@ -35,6 +39,7 @@ namespace Inception
             return value switch
             {
                 DecisionQuestionDiscriminatorType.Choice => "choice",
+                DecisionQuestionDiscriminatorType.Extract => "extract",
                 DecisionQuestionDiscriminatorType.Noul => "noul",
                 DecisionQuestionDiscriminatorType.Score => "score",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
@@ -48,6 +53,7 @@ namespace Inception
             return value switch
             {
                 "choice" => DecisionQuestionDiscriminatorType.Choice,
+                "extract" => DecisionQuestionDiscriminatorType.Extract,
                 "noul" => DecisionQuestionDiscriminatorType.Noul,
                 "score" => DecisionQuestionDiscriminatorType.Score,
                 _ => null,

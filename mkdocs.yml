@@ -15,6 +15,7 @@ nav:
   - StructuredOutput: examples/structuredoutput.md
   - ToolCalling: examples/toolcalling.md
   - Typed decisions: examples/decisions.md
+  - Extract exact spans: examples/extract.md
   - Fim: examples/fim.md
   - FimStreaming: examples/fimstreaming.md
   - Edit: examples/edit.md
